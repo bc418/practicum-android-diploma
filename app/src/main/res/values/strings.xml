@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Practicum-Android-Diploma</string>
+    <string name="screen_search">Поиск вакансий</string>
+    <string name="screen_favorites">Избранное</string>
+    <string name="screen_team">Команда</string>
+    <string name="screen_vacancy_details">Детали вакансии</string>
+    <string name="screen_filter">Фильтры</string>
 </resources>
