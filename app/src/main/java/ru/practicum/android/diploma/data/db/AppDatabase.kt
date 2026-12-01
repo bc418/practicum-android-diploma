@@ -9,9 +9,7 @@ import ru.practicum.android.diploma.data.db.entity.FavoriteVacancyEntity
     version = 1,
     entities = [FavoriteVacancyEntity::class],
     exportSchema = false
-    )
-
+)
 abstract class AppDatabase : RoomDatabase() {
-
     abstract fun favoriteVacancyDao(): FavoriteVacancyDao
 }
