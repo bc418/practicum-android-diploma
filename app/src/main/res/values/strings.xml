@@ -5,4 +5,5 @@
     <string name="screen_team">Команда</string>
     <string name="screen_vacancy_details">Детали вакансии</string>
     <string name="screen_filter">Фильтры</string>
+    <string name="bottom_nav_search">Главная</string>
 </resources>
