@@ -13,10 +13,43 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:defaultNavHost="true"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavDivider"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
+
+    <View
+        android:id="@+id/bottomNavDivider"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/diploma_bottom_nav_divider_height"
+        android:background="@color/light_gray"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        style="@style/Widget.MaterialComponents.BottomNavigationView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/black"
+        android:minHeight="@dimen/diploma_bottom_nav_min_height"
+        app:backgroundTint="@color/black"
+        app:elevation="0dp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemHorizontalTranslationEnabled="false"
+        app:itemTextAppearanceActiveBoldEnabled="false"
+        app:itemIconTint="@color/diploma_bottom_navigation_item_color"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemTextColor="@color/diploma_bottom_navigation_item_color"
+        app:itemTextAppearanceActive="@style/DiplomaBottomNavTextAppearance"
+        app:itemTextAppearanceInactive="@style/DiplomaBottomNavTextAppearance"
+        app:itemIconSize="@dimen/diploma_bottom_nav_icon_size"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_navigation_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
