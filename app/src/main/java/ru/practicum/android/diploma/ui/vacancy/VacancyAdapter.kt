@@ -19,7 +19,7 @@ class VacancyAdapter(
     }
 
     fun addItems(items: List<Vacancy>) {
-        val existingIds = vacancies.mapTo(mutableListOf()) { it.id }
+        val existingIds = vacancies.mapTo(mutableSetOf()) { it.id }
         val newItems = items.filter { existingIds.add(it.id) }
         if (newItems.isEmpty()) return
 
