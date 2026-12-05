@@ -5,6 +5,7 @@ import ru.practicum.android.diploma.domain.models.VacancySalary
 object SalaryFormatter {
 
     private const val SALARY_NOT_SPECIFIED = "Зарплата не указана"
+    private const val DIGIT_GROUP_SIZE = 3
     private val currencySymbols = mapOf(
         "RUR" to "₽",
         "RUB" to "₽",
@@ -34,8 +35,7 @@ object SalaryFormatter {
     }
     private fun formatNumber(number: Int): String = number.toString()
         .reversed()
-        .chunked(3)
+        .chunked(DIGIT_GROUP_SIZE)
         .joinToString(" ")
         .reversed()
 }
-

@@ -8,7 +8,7 @@ import ru.practicum.android.diploma.domain.models.Vacancy
 
 class VacancyAdapter(
     private val onItemClick: (Vacancy) -> Unit
-)  : RecyclerView.Adapter<VacancyViewHolder>(){
+) : RecyclerView.Adapter<VacancyViewHolder>() {
 
     private val vacancies = mutableListOf<Vacancy>()
 
