@@ -9,4 +9,22 @@
         <item name="android:textStyle">normal</item>
         <item name="android:letterSpacing">0</item>
     </style>
+
+    <style name="VacancyTitle">
+        <item name="android:layout_marginStart">@dimen/item_vacancy_margin_medium</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+        <item name="android:textSize">@dimen/text_size_large</item>
+        <item name="android:fontFamily">@font/ys_text_medium</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="VacancySubtitle">
+        <item name="android:layout_marginStart">@dimen/item_vacancy_margin_medium</item>
+        <item name="android:textColor">?attr/colorOnBackground</item>
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:fontFamily">@font/ys_text_regular</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
 </resources>

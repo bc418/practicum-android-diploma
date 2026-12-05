@@ -5,4 +5,11 @@
     <dimen name="diploma_bottom_nav_divider_height">1dp</dimen>
     <dimen name="diploma_bottom_nav_text_size">12sp</dimen>
     <dimen name="diploma_bottom_nav_text_line_height">16sp</dimen>
+
+    <dimen name="vacancy_logo_size">48dp</dimen>
+    <dimen name="item_vacancy_padding_vertical">8dp</dimen>
+    <dimen name="item_vacancy_padding_horizontal">16dp</dimen>
+    <dimen name="text_size_large">22sp</dimen>
+    <dimen name="text_size_medium">16sp</dimen>
+    <dimen name="item_vacancy_margin_medium">12dp</dimen>
 </resources>
