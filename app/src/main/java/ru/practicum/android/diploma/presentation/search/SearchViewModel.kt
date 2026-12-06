@@ -4,13 +4,14 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.domain.api.SearchInteractor
 import ru.practicum.android.diploma.domain.models.SearchResult
-import ru.practicum.android.diploma.domain.models.Vacancy
+import ru.practicum.android.diploma.domain.models.VacancySearchResult
 import ru.practicum.android.diploma.util.SEARCH_DEBOUNCE_DELAY
 import kotlin.coroutines.coroutineContext
 
@@ -21,10 +22,6 @@ class SearchViewModel(
     private val _state = MutableLiveData<SearchState>(SearchState.Idle)
     val state: LiveData<SearchState> = _state
 
-    private var currentPage = 1
-    private var maxPages = 1
-    private var isNextPageLoading = false
-    private val allVacancies = mutableListOf<Vacancy>()
     var searchQuery = ""
         private set
     private var searchJob: Job? = null
@@ -36,20 +33,15 @@ class SearchViewModel(
         }
         searchJob?.cancel()
         searchQuery = query
-        resetPagination()
         _state.value = SearchState.Pending
         searchJob = viewModelScope.launch {
             delay(SEARCH_DEBOUNCE_DELAY)
-            searchVacancies(query, page = 1)
+            _state.value = SearchState.Loading
+            _state.value = handleFirstPage(requestPage(query, page = 1))
         }
     }
 
-    private suspend fun searchVacancies(query: String, page: Int) {
-        if (page == 1) {
-            _state.value = SearchState.Loading
-            allVacancies.clear()
-        }
-
+    private suspend fun requestPage(query: String, page: Int): SearchResult {
         val result = interactor.searchVacancies(
             text = query,
             page = page,
@@ -57,68 +49,78 @@ class SearchViewModel(
             onlyWithSalary = null
         )
         coroutineContext.ensureActive()
-        handleSearchResult(result, page)
+        return result
     }
 
-    private fun handleSearchResult(result: SearchResult, page: Int) {
-        when (result) {
-            is SearchResult.Success -> {
-                val data = result.data
-                if (page == 1) {
-                    allVacancies.clear()
-                    currentPage = 1
-                    maxPages = data.pages
-                }
-                allVacancies.addAll(data.items)
-                if (allVacancies.isEmpty()) {
-                    _state.value = SearchState.Empty
-                } else {
-                    _state.value = SearchState.Success(
-                        vacancies = allVacancies.toList(),
-                        pages = data.pages,
-                        page = data.page,
-                        found = data.found
-                    )
-                }
-            }
+    private fun handleFirstPage(result: SearchResult): SearchState = when (result) {
+        is SearchResult.Success -> firstPageState(result.data)
+        SearchResult.NoInternet -> SearchState.Error(SearchState.ErrorType.NO_INTERNET)
+        SearchResult.Error -> SearchState.Error(SearchState.ErrorType.OTHER)
+    }
 
-            is SearchResult.NoInternet -> {
-                if (page == 1) {
-                    _state.value = SearchState.Error(SearchState.ErrorType.NO_INTERNET)
-                }
-            }
-
-            is SearchResult.Error -> {
-                if (page == 1) {
-                    _state.value = SearchState.Error(SearchState.ErrorType.OTHER)
-                }
-            }
-        }
-        isNextPageLoading = false
+    private fun firstPageState(data: VacancySearchResult): SearchState = when {
+        data.page != 1 -> SearchState.Error(SearchState.ErrorType.OTHER)
+        data.items.isEmpty() -> SearchState.Empty
+        else -> SearchState.Success(
+            vacancies = data.items.distinctBy { it.id },
+            pages = data.pages,
+            page = data.page,
+            found = data.found
+        )
     }
 
     fun loadNextPage() {
-        if (isNextPageLoading || _state.value !is SearchState.Success) return
-        if (currentPage >= maxPages) return
+        val current = _state.value as? SearchState.Success ?: return
+        if (current.isNextPageLoading || !current.hasNextPage) return
 
-        isNextPageLoading = true
-        searchJob = viewModelScope.launch {
-            searchVacancies(searchQuery, currentPage + 1)
+        val query = searchQuery
+        val nextPage = current.page + 1
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+            val result = requestPage(query, nextPage)
+            _state.value = handleNextPage(current, result, nextPage)
         }
+        searchJob = job
+        _state.value = current.copy(isNextPageLoading = true, nextPageError = null)
+        job.start()
     }
+
+    private fun handleNextPage(
+        current: SearchState.Success,
+        result: SearchResult,
+        requestedPage: Int
+    ): SearchState.Success = when (result) {
+        is SearchResult.Success -> appendPage(current, result.data, requestedPage)
+        SearchResult.NoInternet -> paginationError(current, SearchState.ErrorType.NO_INTERNET)
+        SearchResult.Error -> paginationError(current, SearchState.ErrorType.OTHER)
+    }
+
+    private fun appendPage(
+        current: SearchState.Success,
+        data: VacancySearchResult,
+        requestedPage: Int
+    ): SearchState.Success {
+        if (data.page != requestedPage) return paginationError(current, SearchState.ErrorType.OTHER)
+
+        return current.copy(
+            vacancies = (current.vacancies + data.items).distinctBy { it.id },
+            pages = data.pages,
+            page = data.page,
+            found = data.found,
+            isNextPageLoading = false,
+            nextPageError = null
+        )
+    }
+
+    private fun paginationError(
+        current: SearchState.Success,
+        reason: SearchState.ErrorType
+    ): SearchState.Success = current.copy(isNextPageLoading = false, nextPageError = reason)
 
     fun clearSearch() {
         searchJob?.cancel()
+        searchJob = null
         searchQuery = ""
-        resetPagination()
         _state.value = SearchState.Idle
-    }
-
-    private fun resetPagination() {
-        allVacancies.clear()
-        currentPage = 1
-        maxPages = 1
-        isNextPageLoading = false
     }
 
     override fun onCleared() {

@@ -11,8 +11,13 @@ sealed class SearchState {
         val vacancies: List<Vacancy>,
         val pages: Int,
         val page: Int,
-        val found: Int
-    ) : SearchState()
+        val found: Int,
+        val isNextPageLoading: Boolean = false,
+        val nextPageError: ErrorType? = null
+    ) : SearchState() {
+        val hasNextPage: Boolean
+            get() = page < pages
+    }
 
     object Empty : SearchState()
     data class Error(val reason: ErrorType) : SearchState()
