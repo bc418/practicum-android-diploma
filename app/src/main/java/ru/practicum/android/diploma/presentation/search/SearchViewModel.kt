@@ -25,7 +25,7 @@ class SearchViewModel(
     private var isNextPageLoading = false
     private val allVacancies = mutableListOf<Vacancy>()
     private var currentQuery = ""
-    private var searchJob: Job? =null
+    private var searchJob: Job? = null
 
     fun onQueryChanged(query: String) {
         if (query.isBlank()) {
@@ -59,31 +59,32 @@ class SearchViewModel(
 
     private fun handleSearchResult(result: SearchResult, page: Int) {
         when (result) {
-           is SearchResult.Success -> {
-               val data = result.data
-               if (page == 1) {
-                   allVacancies.clear()
-                   currentPage = 1
-                   maxPages = data.pages
-               }
-               allVacancies.addAll(data.items)
+            is SearchResult.Success -> {
+                val data = result.data
+                if (page == 1) {
+                    allVacancies.clear()
+                    currentPage = 1
+                    maxPages = data.pages
+                }
+                allVacancies.addAll(data.items)
+                if (allVacancies.isEmpty()) {
+                    _state.value = SearchState.Empty
+                } else {
+                    _state.value = SearchState.Success(
+                        vacancies = allVacancies.toList(),
+                        pages = data.pages,
+                        page = data.page,
+                        found = data.found
+                    )
+                }
+            }
 
-               if (allVacancies.isEmpty()) {
-                   _state.value = SearchState.Empty
-               } else {
-                   _state.value = SearchState.Success(
-                       vacancies = allVacancies.toList(),
-                       pages = data.pages,
-                       page = data.page,
-                       found = data.found
-                   )
-               }
-           }
             is SearchResult.NoInternet -> {
                 if (page == 1) {
                     _state.value = SearchState.Error("Нет интернета")
                 }
             }
+
             is SearchResult.Error -> {
                 if (page == 1) {
                     _state.value = SearchState.Error("Произошла ошибка")
@@ -100,6 +101,7 @@ class SearchViewModel(
         isNextPageLoading = true
         searchVacancies(currentQuery, currentPage + 1)
     }
+
     fun clearSearch() {
         searchJob?.cancel()
         _state.value = SearchState.Idle
