@@ -6,4 +6,17 @@
     <string name="screen_vacancy_details">Детали вакансии</string>
     <string name="screen_filter">Фильтры</string>
     <string name="bottom_nav_search">Главная</string>
+
+    <string name="search_hint">Введите запрос</string>
+    <string name="search_clear">Очистить запрос</string>
+    <string name="search_empty_count">Таких вакансий нет</string>
+    <string name="search_no_internet">Нет интернета</string>
+    <string name="search_empty_message">Не удалось получить список вакансий</string>
+    <string name="search_error">Произошла ошибка</string>
+    <plurals name="search_found_count">
+        <item quantity="one">Найдена %d вакансия</item>
+        <item quantity="few">Найдено %d вакансии</item>
+        <item quantity="many">Найдено %d вакансий</item>
+        <item quantity="other">Найдено %d вакансий</item>
+    </plurals>
 </resources>

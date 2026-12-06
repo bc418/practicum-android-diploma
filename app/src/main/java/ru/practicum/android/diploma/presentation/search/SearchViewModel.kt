@@ -6,11 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.domain.api.SearchInteractor
 import ru.practicum.android.diploma.domain.models.SearchResult
 import ru.practicum.android.diploma.domain.models.Vacancy
 import ru.practicum.android.diploma.util.SEARCH_DEBOUNCE_DELAY
+import kotlin.coroutines.coroutineContext
 
 class SearchViewModel(
     private val interactor: SearchInteractor
@@ -23,7 +25,8 @@ class SearchViewModel(
     private var maxPages = 1
     private var isNextPageLoading = false
     private val allVacancies = mutableListOf<Vacancy>()
-    private var currentQuery = ""
+    var searchQuery = ""
+        private set
     private var searchJob: Job? = null
 
     fun onQueryChanged(query: String) {
@@ -32,28 +35,29 @@ class SearchViewModel(
             return
         }
         searchJob?.cancel()
+        searchQuery = query
+        resetPagination()
+        _state.value = SearchState.Pending
         searchJob = viewModelScope.launch {
             delay(SEARCH_DEBOUNCE_DELAY)
-            currentQuery = query
             searchVacancies(query, page = 1)
         }
     }
 
-    private fun searchVacancies(query: String, page: Int) {
+    private suspend fun searchVacancies(query: String, page: Int) {
         if (page == 1) {
             _state.value = SearchState.Loading
             allVacancies.clear()
         }
 
-        viewModelScope.launch {
-            val result = interactor.searchVacancies(
-                text = query,
-                page = page,
-                salary = null,
-                onlyWithSalary = null
-            )
-            handleSearchResult(result, page)
-        }
+        val result = interactor.searchVacancies(
+            text = query,
+            page = page,
+            salary = null,
+            onlyWithSalary = null
+        )
+        coroutineContext.ensureActive()
+        handleSearchResult(result, page)
     }
 
     private fun handleSearchResult(result: SearchResult, page: Int) {
@@ -80,13 +84,13 @@ class SearchViewModel(
 
             is SearchResult.NoInternet -> {
                 if (page == 1) {
-                    _state.value = SearchState.Error("Нет интернета")
+                    _state.value = SearchState.Error(SearchState.ErrorType.NO_INTERNET)
                 }
             }
 
             is SearchResult.Error -> {
                 if (page == 1) {
-                    _state.value = SearchState.Error("Произошла ошибка")
+                    _state.value = SearchState.Error(SearchState.ErrorType.OTHER)
                 }
             }
         }
@@ -94,20 +98,27 @@ class SearchViewModel(
     }
 
     fun loadNextPage() {
-        if (isNextPageLoading) return
+        if (isNextPageLoading || _state.value !is SearchState.Success) return
         if (currentPage >= maxPages) return
 
         isNextPageLoading = true
-        searchVacancies(currentQuery, currentPage + 1)
+        searchJob = viewModelScope.launch {
+            searchVacancies(searchQuery, currentPage + 1)
+        }
     }
 
     fun clearSearch() {
         searchJob?.cancel()
+        searchQuery = ""
+        resetPagination()
         _state.value = SearchState.Idle
+    }
+
+    private fun resetPagination() {
         allVacancies.clear()
-        currentQuery = ""
         currentPage = 1
         maxPages = 1
+        isNextPageLoading = false
     }
 
     override fun onCleared() {

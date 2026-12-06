@@ -1,12 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_fragment_search"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    tools:context=".ui.search.SearchFragment">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_search" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/search_toolbar_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/search_screen_padding">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="@font/ys_text_medium"
+            android:gravity="center_vertical"
+            android:text="@string/screen_search"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_large" />
+
+        <ImageButton
+            android:id="@+id/filterButton"
+            android:layout_width="@dimen/search_filter_action_size"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/screen_filter"
+            android:src="@drawable/ic_search_filter_24px" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/searchContainer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/search_field_height"
+        android:layout_marginStart="@dimen/search_screen_padding"
+        android:layout_marginTop="@dimen/search_field_margin_top"
+        android:layout_marginEnd="@dimen/search_screen_padding"
+        android:background="@drawable/bg_search_field"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/searchInputEditText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/ys_text_regular"
+            android:gravity="center_vertical"
+            android:hint="@string/search_hint"
+            android:includeFontPadding="false"
+            android:lineHeight="@dimen/search_input_line_height"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="@dimen/search_screen_padding"
+            android:paddingEnd="0dp"
+            android:saveEnabled="false"
+            android:singleLine="true"
+            android:textColor="@color/black"
+            android:textColorHint="@color/white"
+            android:textCursorDrawable="@drawable/search_cursor"
+            android:textSize="@dimen/text_size_medium"
+            android:theme="@style/SearchInputTheme"
+            app:lineHeight="@dimen/search_input_line_height" />
+
+        <FrameLayout
+            android:layout_width="@dimen/search_action_size"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/searchIcon"
+                android:layout_width="@dimen/search_icon_size"
+                android:layout_height="@dimen/search_icon_size"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search_24px" />
+
+            <ImageButton
+                android:id="@+id/searchClearIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/search_clear"
+                android:src="@drawable/ic_search_clear_24px"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/search_list_padding_top"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_vacancy" />
+
+        <LinearLayout
+            android:id="@+id/placeholderContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/search_screen_padding"
+            android:paddingEnd="@dimen/search_screen_padding">
+
+            <ImageView
+                android:id="@+id/placeholderImage"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/search_illustration_height"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/search_idle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/placeholderMessage"
+                android:layout_width="@dimen/search_placeholder_text_width"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/search_placeholder_text_margin"
+                android:fontFamily="@font/ys_text_medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minHeight="@dimen/search_placeholder_line_height"
+                android:textColor="@color/white"
+                android:textSize="@dimen/search_placeholder_text_size"
+                android:visibility="gone"
+                app:lineHeight="@dimen/search_placeholder_line_height"
+                tools:text="@string/search_empty_message" />
+
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/blue"
+            app:indicatorInset="0dp"
+            app:indicatorSize="@dimen/search_progress_size"
+            app:trackThickness="@dimen/search_progress_thickness" />
+
+        <TextView
+            android:id="@+id/resultCount"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/search_badge_height"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/search_badge_margin_top"
+            android:background="@drawable/bg_search_count"
+            android:fontFamily="@font/ys_text_regular"
+            android:gravity="center"
+            android:paddingStart="@dimen/search_badge_padding"
+            android:paddingEnd="@dimen/search_badge_padding"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_medium"
+            android:visibility="gone"
+            tools:text="@string/search_empty_count" />
+
+    </FrameLayout>
+
+</LinearLayout>
