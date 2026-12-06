@@ -1,6 +1,137 @@
 package ru.practicum.android.diploma.ui.search
 
+import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.LeadingMarginSpan
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.RecyclerView
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.practicum.android.diploma.R
+import ru.practicum.android.diploma.databinding.FragmentSearchBinding
+import ru.practicum.android.diploma.presentation.search.SearchState
+import ru.practicum.android.diploma.presentation.search.SearchViewModel
+import ru.practicum.android.diploma.ui.vacancy.VacancyAdapter
 
-class SearchFragment : Fragment(R.layout.fragment_search)
+class SearchFragment : Fragment(R.layout.fragment_search) {
+
+    private var _binding: FragmentSearchBinding? = null
+    private val binding get() = requireNotNull(_binding)
+    private val viewModel by viewModel<SearchViewModel>()
+    private val vacancyAdapter = VacancyAdapter { }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentSearchBinding.bind(view)
+        setupRecyclerView()
+        setupSearchInput()
+        binding.filterButton.setOnClickListener {
+            hideKeyboard()
+            findNavController().navigate(R.id.action_searchFragment_to_filterFragment)
+        }
+        viewModel.state.observe(viewLifecycleOwner, ::render)
+    }
+
+    private fun setupRecyclerView() {
+        vacancyAdapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+        binding.recyclerView.adapter = vacancyAdapter
+    }
+
+    private fun setupSearchInput() {
+        val input = binding.searchInputEditText
+        val hint = getText(R.string.search_hint)
+        val focusedHint = SpannableString(hint).apply {
+            val margin = resources.getDimensionPixelSize(R.dimen.search_cursor_width)
+            setSpan(LeadingMarginSpan.Standard(margin), 0, length, Spanned.SPAN_PARAGRAPH)
+        }
+        input.hint = if (input.hasFocus()) focusedHint else hint
+        input.setOnFocusChangeListener { _, hasFocus ->
+            input.hint = if (hasFocus) focusedHint else hint
+        }
+        input.setText(viewModel.searchQuery)
+        input.setSelection(input.length())
+        updateSearchIcons(!input.text.isNullOrEmpty())
+        input.doOnTextChanged { text, _, _, _ ->
+            val query = text?.toString().orEmpty()
+            updateSearchIcons(query.isNotEmpty())
+            viewModel.onQueryChanged(query)
+        }
+        binding.searchClearIcon.setOnClickListener {
+            input.text?.clear()
+            hideKeyboard()
+        }
+        input.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                hideKeyboard()
+                true
+            } else {
+                false
+            }
+        }
+    }
+
+    private fun updateSearchIcons(hasText: Boolean) {
+        binding.searchIcon.isVisible = !hasText
+        binding.searchClearIcon.isVisible = hasText
+    }
+
+    private fun hideKeyboard() {
+        WindowCompat.getInsetsController(requireActivity().window, binding.root)
+            .hide(WindowInsetsCompat.Type.ime())
+        binding.root.requestFocus()
+    }
+
+    private fun render(state: SearchState) {
+        binding.recyclerView.isVisible = state is SearchState.Success
+        binding.progressBar.isVisible = state == SearchState.Loading
+        binding.resultCount.isVisible = state is SearchState.Success || state == SearchState.Empty
+        binding.placeholderContainer.isVisible = false
+        when (state) {
+            SearchState.Idle -> showPlaceholder(R.drawable.search_idle)
+            SearchState.Pending -> vacancyAdapter.clear()
+            SearchState.Loading -> hideKeyboard()
+            is SearchState.Success -> showResults(state)
+            SearchState.Empty -> showEmpty()
+            is SearchState.Error -> showError(state.reason)
+        }
+    }
+
+    private fun showResults(state: SearchState.Success) {
+        vacancyAdapter.setData(state.vacancies)
+        binding.resultCount.text = resources.getQuantityString(R.plurals.search_found_count, state.found, state.found)
+    }
+
+    private fun showEmpty() {
+        binding.resultCount.setText(R.string.search_empty_count)
+        showPlaceholder(R.drawable.search_empty, R.string.search_empty_message)
+    }
+
+    private fun showError(reason: SearchState.ErrorType) {
+        when (reason) {
+            SearchState.ErrorType.NO_INTERNET -> {
+                showPlaceholder(R.drawable.search_no_internet, R.string.search_no_internet)
+            }
+            SearchState.ErrorType.OTHER -> showPlaceholder(R.drawable.search_empty, R.string.search_error)
+        }
+    }
+
+    private fun showPlaceholder(image: Int, message: Int? = null) {
+        binding.placeholderContainer.isVisible = true
+        binding.placeholderImage.setImageResource(image)
+        binding.placeholderMessage.isVisible = message != null
+        if (message != null) binding.placeholderMessage.setText(message)
+    }
+
+    override fun onDestroyView() {
+        binding.recyclerView.adapter = null
+        _binding = null
+        super.onDestroyView()
+    }
+}
