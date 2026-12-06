@@ -118,7 +118,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             SearchState.ErrorType.NO_INTERNET -> {
                 showPlaceholder(R.drawable.search_no_internet, R.string.search_no_internet)
             }
-            SearchState.ErrorType.OTHER -> showPlaceholder(R.drawable.search_empty, R.string.search_error)
+            SearchState.ErrorType.OTHER -> showPlaceholder(R.drawable.search_server_error, R.string.search_server_error)
         }
     }
 

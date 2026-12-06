@@ -13,6 +13,7 @@
     <string name="search_no_internet">Нет интернета</string>
     <string name="search_empty_message">Не удалось получить список вакансий</string>
     <string name="search_error">Произошла ошибка</string>
+    <string name="search_server_error">Ошибка сервера</string>
     <plurals name="search_found_count">
         <item quantity="one">Найдена %d вакансия</item>
         <item quantity="few">Найдено %d вакансии</item>
