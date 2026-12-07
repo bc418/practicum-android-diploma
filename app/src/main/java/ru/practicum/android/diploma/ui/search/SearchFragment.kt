@@ -6,6 +6,7 @@ import android.text.Spanned
 import android.text.style.LeadingMarginSpan
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.Toast
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -18,6 +19,7 @@ import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.FragmentSearchBinding
 import ru.practicum.android.diploma.presentation.search.SearchState
 import ru.practicum.android.diploma.presentation.search.SearchViewModel
+import ru.practicum.android.diploma.ui.vacancy.PaginationScrollListener
 import ru.practicum.android.diploma.ui.vacancy.VacancyAdapter
 
 class SearchFragment : Fragment(R.layout.fragment_search) {
@@ -26,6 +28,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private val binding get() = requireNotNull(_binding)
     private val viewModel by viewModel<SearchViewModel>()
     private val vacancyAdapter = VacancyAdapter { }
+    private val paginationScrollListener = PaginationScrollListener {
+        viewModel.loadNextPage()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -42,6 +47,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private fun setupRecyclerView() {
         vacancyAdapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
         binding.recyclerView.adapter = vacancyAdapter
+        binding.recyclerView.addOnScrollListener(paginationScrollListener)
     }
 
     private fun setupSearchInput() {
@@ -94,18 +100,50 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         binding.resultCount.isVisible = state is SearchState.Success || state == SearchState.Empty
         binding.placeholderContainer.isVisible = false
         when (state) {
-            SearchState.Idle -> showPlaceholder(R.drawable.search_idle)
-            SearchState.Pending -> vacancyAdapter.clear()
-            SearchState.Loading -> hideKeyboard()
+            SearchState.Idle -> {
+                resetPaginationListener()
+                showPlaceholder(R.drawable.search_idle)
+            }
+
+            SearchState.Pending -> {
+                resetPaginationListener()
+                vacancyAdapter.clear()
+            }
+
+            SearchState.Loading -> {
+                resetPaginationListener()
+                hideKeyboard()
+            }
             is SearchState.Success -> showResults(state)
             SearchState.Empty -> showEmpty()
             is SearchState.Error -> showError(state.reason)
         }
     }
 
+    private fun resetPaginationListener() {
+        paginationScrollListener.setLoading(false)
+        paginationScrollListener.setLastPage(false)
+    }
+
     private fun showResults(state: SearchState.Success) {
         vacancyAdapter.setData(state.vacancies)
+        if (state.isNextPageLoading) {
+            vacancyAdapter.showLoadingFooter()
+        }
+
+        paginationScrollListener.setLoading(state.isNextPageLoading)
+        paginationScrollListener.setLastPage(!state.hasNextPage)
         binding.resultCount.text = resources.getQuantityString(R.plurals.search_found_count, state.found, state.found)
+
+        state.nextPageError?.let { reason ->
+            Toast.makeText(requireContext(), paginationErrorMessage(reason), Toast.LENGTH_SHORT).show()
+            viewModel.onNextPageErrorShow()
+        }
+    }
+
+    private fun paginationErrorMessage(reason: SearchState.ErrorType): Int = when (reason) {
+        SearchState.ErrorType.NO_INTERNET -> R.string.search_no_internet
+        SearchState.ErrorType.OTHER -> R.string.search_error
     }
 
     private fun showEmpty() {
@@ -130,6 +168,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     }
 
     override fun onDestroyView() {
+        binding.recyclerView.removeOnScrollListener(paginationScrollListener)
         binding.recyclerView.adapter = null
         _binding = null
         super.onDestroyView()
