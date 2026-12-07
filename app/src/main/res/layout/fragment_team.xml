@@ -1,12 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.team.TeamFragment">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_team" />
+        android:fontFamily="@font/ys_text_medium"
+        android:paddingStart="@dimen/team_screen_padding_start"
+        android:paddingTop="@dimen/team_screen_padding_top"
+        android:paddingEnd="@dimen/team_screen_padding_end"
+        android:paddingBottom="@dimen/team_screen_padding_bottom"
+        android:text="@string/screen_team"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="@dimen/team_title_text_size" />
 
-</FrameLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/team_section_margin_top"
+        android:fontFamily="@font/ys_text_bold"
+        android:paddingStart="@dimen/team_section_padding_horizontal"
+        android:paddingTop="@dimen/team_section_padding_vertical"
+        android:paddingEnd="@dimen/team_section_padding_horizontal"
+        android:paddingBottom="@dimen/team_section_padding_vertical"
+        android:text="@string/over_app_worked"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="@dimen/team_section_text_size" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/team_section_padding_horizontal"
+        android:paddingEnd="@dimen/team_section_padding_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/ys_text_medium"
+            android:text="@string/team_anna"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/team_member_text_size" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/ys_text_medium"
+            android:text="@string/team_olga"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/team_member_text_size" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/ys_text_medium"
+            android:layout_marginTop="16dp"
+            android:text="@string/team_veniamin"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/team_member_text_size" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/ys_text_medium"
+            android:text="@string/team_anton"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="@dimen/team_member_text_size" />
+    </LinearLayout>
+
+</LinearLayout>
