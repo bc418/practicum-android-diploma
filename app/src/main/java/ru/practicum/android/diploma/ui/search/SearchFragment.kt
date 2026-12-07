@@ -6,6 +6,7 @@ import android.text.Spanned
 import android.text.style.LeadingMarginSpan
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -27,6 +28,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = requireNotNull(_binding)
     private val viewModel by viewModel<SearchViewModel>()
+    private val paginationScrollListener = PaginationScrollListener {
+        viewModel.loadNextPage()
+    }
     private val vacancyAdapter = VacancyAdapter { vacancy ->
         findNavController().navigate(
             R.id.action_searchFragment_to_vacancyDetailsFragment,
