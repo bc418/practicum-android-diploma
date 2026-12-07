@@ -84,6 +84,13 @@ class SearchViewModel(
         job.start()
     }
 
+    fun onNextPageErrorShow() {
+        val current = _state.value as? SearchState.Success ?: return
+        if (current.nextPageError != null) {
+            _state.value = current.copy(nextPageError = null)
+        }
+    }
+
     private fun handleNextPage(
         current: SearchState.Success,
         result: SearchResult,
