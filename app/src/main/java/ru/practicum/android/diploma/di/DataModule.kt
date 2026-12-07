@@ -6,13 +6,16 @@ import org.koin.dsl.module
 import retrofit2.Retrofit
 import ru.practicum.android.diploma.data.db.AppDatabase
 import ru.practicum.android.diploma.data.db.dao.FavoriteVacancyDao
+import ru.practicum.android.diploma.data.mapper.VacancyDetailsMapper
 import ru.practicum.android.diploma.data.mapper.VacancyMapper
 import ru.practicum.android.diploma.data.network.NetworkClient
 import ru.practicum.android.diploma.data.network.NetworkConnectionChecker
 import ru.practicum.android.diploma.data.network.RetrofitFactory
 import ru.practicum.android.diploma.data.network.RetrofitNetworkClient
 import ru.practicum.android.diploma.data.network.VacancyApi
+import ru.practicum.android.diploma.data.repository.VacancyDetailsRepositoryImpl
 import ru.practicum.android.diploma.data.repository.VacancyRepositoryImpl
+import ru.practicum.android.diploma.domain.api.VacancyDetailsRepository
 import ru.practicum.android.diploma.domain.api.VacancyRepository
 
 val dataModule = module {
@@ -37,4 +40,7 @@ val dataModule = module {
     single<VacancyApi> { get<Retrofit>().create(VacancyApi::class.java) }
     single { VacancyMapper() }
     single<VacancyRepository> { VacancyRepositoryImpl(get(), get(), get()) }
+
+    single { VacancyDetailsMapper() }
+    single<VacancyDetailsRepository> { VacancyDetailsRepositoryImpl(get(), get(), get()) }
 }
