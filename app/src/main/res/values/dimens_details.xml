@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="details_screen_padding">16dp</dimen>
+    <dimen name="details_toolbar_height">64dp</dimen>
+    <dimen name="details_back_width">56dp</dimen>
+    <dimen name="details_toolbar_title_margin">0dp</dimen>
+    <dimen name="details_action_width">48dp</dimen>
+    <dimen name="details_toolbar_end_padding">8dp</dimen>
+    <dimen name="details_toolbar_action_gap">4dp</dimen>
+    <dimen name="details_content_top">24dp</dimen>
+    <dimen name="details_content_bottom">24dp</dimen>
+    <dimen name="details_title_size">32sp</dimen>
+    <dimen name="details_title_line">38sp</dimen>
+    <dimen name="details_medium_size">22sp</dimen>
+    <dimen name="details_medium_line">26sp</dimen>
+    <dimen name="details_body_size">16sp</dimen>
+    <dimen name="details_body_line">19sp</dimen>
+    <dimen name="details_gap_small">4dp</dimen>
+    <dimen name="details_gap_medium">8dp</dimen>
+    <dimen name="details_gap_large">12dp</dimen>
+    <dimen name="details_section_gap">32dp</dimen>
+    <dimen name="details_employer_gap">24dp</dimen>
+    <dimen name="details_employer_padding">16dp</dimen>
+    <dimen name="details_employer_radius">12dp</dimen>
+    <dimen name="details_employer_logo_radius">12dp</dimen>
+    <dimen name="details_employer_logo_size">48dp</dimen>
+    <dimen name="details_error_width">268dp</dimen>
+</resources>

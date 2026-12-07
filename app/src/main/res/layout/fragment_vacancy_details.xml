@@ -1,23 +1,316 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical">
+    android:background="@color/black"
+    android:orientation="vertical"
+    tools:context=".ui.vacancy.VacancyDetailsFragment">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:textColor="@color/white"
-        android:text="@string/screen_vacancy_details" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/details_toolbar_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="@dimen/details_toolbar_end_padding">
 
-    <!-- Текст для проверки ID -->
-    <TextView
-        android:id="@+id/tvVacancyId"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ID вакансии: "
-        android:textColor="@color/blue" />
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="@dimen/details_back_width"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/details_back"
+            android:src="@drawable/ic_details_back" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/toolbarTitle"
+            style="@style/DetailsHeading"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/details_toolbar_title_margin"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:text="@string/details_title" />
+
+        <ImageButton
+            android:id="@+id/shareButton"
+            android:layout_width="@dimen/details_action_width"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/details_toolbar_action_gap"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/details_share"
+            android:src="@drawable/ic_details_share"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/favoriteButton"
+            android:layout_width="@dimen/details_action_width"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/details_favorite_add"
+            android:src="@drawable/ic_details_favorite_off"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/detailsContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/details_screen_padding"
+                android:paddingTop="@dimen/details_content_top"
+                android:paddingEnd="@dimen/details_screen_padding"
+                android:paddingBottom="@dimen/details_content_bottom">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/vacancyName"
+                    style="@style/DetailsTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Android-разработчик" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/vacancySalary"
+                    style="@style/DetailsHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_gap_small"
+                    tools:text="от 100 000 ₽" />
+
+                <LinearLayout
+                    android:id="@+id/employerContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_employer_gap"
+                    android:background="@drawable/bg_details_employer"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/details_employer_padding">
+
+                    <ImageView
+                        android:id="@+id/employerLogo"
+                        android:layout_width="@dimen/details_employer_logo_size"
+                        android:layout_height="@dimen/details_employer_logo_size"
+                        android:background="@drawable/bg_details_employer_logo"
+                        android:clipToOutline="true"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/logo_placeholder_32px" />
+
+                    <LinearLayout
+                        android:id="@+id/employerTextContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/details_gap_medium"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/employerName"
+                            style="@style/DetailsEmployerName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="Еда" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/employerLocation"
+                            style="@style/DetailsEmployerCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="Москва" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/workInfoContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_employer_gap"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/experienceContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/DetailsBodyMedium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/details_experience" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/vacancyExperience"
+                            style="@style/DetailsBody"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/details_gap_small"
+                            tools:text="От 1 года до 3 лет" />
+
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/vacancyWorkConditions"
+                        style="@style/DetailsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/details_gap_medium"
+                        tools:text="Полная занятость, Удаленная работа" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/descriptionContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_section_gap"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/DetailsHeading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/details_description" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/vacancyDescription"
+                        style="@style/DetailsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/details_gap_large"
+                        tools:text="Обязанности&#10;• Разрабатывать новую функциональность приложения&#10;• Помогать с интеграцией нашего SDK в другие приложения&#10;• Проектировать большие новые модули&#10;• Писать UI- и unit-тесты&#10;• Следить за работоспособностью сервиса и устранять технический долг&#10;&#10;Требования&#10;• 100% Kotlin&#10;• WebRTC&#10;• CI по модели Trunk Based Development&#10;&#10;Условия&#10;• Сильная команда, с которой можно расти&#10;• Возможность влиять на процесс и результат" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/skillsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_section_gap"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/DetailsHeading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/details_skills" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/vacancySkills"
+                        style="@style/DetailsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/details_gap_large"
+                        tools:text="• Знание классических алгоритмов и структур данных&#10;• Программирование для Android больше одного года&#10;• Знание WebRTC" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/contactsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/details_section_gap"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/DetailsHeading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/details_contacts" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/contactName"
+                        style="@style/DetailsBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/details_gap_large"
+                        tools:text="Имя контактного лица" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/contactEmail"
+                        style="@style/DetailsContactLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/details_gap_medium"
+                        tools:text="example@example.com" />
+
+                    <LinearLayout
+                        android:id="@+id/contactPhones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            app:indicatorColor="@color/blue"
+            app:indicatorInset="0dp"
+            app:indicatorSize="@dimen/search_progress_size"
+            app:trackThickness="@dimen/search_progress_thickness"
+            tools:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/placeholderContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/details_screen_padding"
+            android:paddingEnd="@dimen/details_screen_padding"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/placeholderImage"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/search_illustration_height"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                tools:src="@drawable/details_not_found" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/placeholderMessage"
+                style="@style/DetailsHeading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/search_placeholder_text_margin"
+                android:gravity="center"
+                android:maxWidth="@dimen/details_error_width"
+                tools:text="@string/details_not_found" />
+
+        </LinearLayout>
+
+    </FrameLayout>
 
 </LinearLayout>
