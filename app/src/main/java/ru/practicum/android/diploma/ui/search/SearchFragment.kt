@@ -28,7 +28,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private val binding get() = requireNotNull(_binding)
     private val viewModel by viewModel<SearchViewModel>()
     private val vacancyAdapter = VacancyAdapter { }
-    private lateinit var paginationScrollListener: PaginationScrollListener
+    private val paginationScrollListener = PaginationScrollListener {
+        viewModel.loadNextPage()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -45,10 +47,6 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private fun setupRecyclerView() {
         vacancyAdapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
         binding.recyclerView.adapter = vacancyAdapter
-
-        paginationScrollListener = PaginationScrollListener {
-            viewModel.loadNextPage()
-        }
         binding.recyclerView.addOnScrollListener(paginationScrollListener)
     }
 

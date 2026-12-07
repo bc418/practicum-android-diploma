@@ -1,6 +1,5 @@
 package ru.practicum.android.diploma.ui.vacancy
 
-import android.util.Log
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -14,16 +13,16 @@ class PaginationScrollListener(
     override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
         super.onScrolled(recyclerView, dx, dy)
 
-        if (dy <= 0) return
-        if (isLoading || isLastPage) return
+        if (dy <= 0 || isLoading || isLastPage) return
 
-        val layoutManager = recyclerView.layoutManager as? LinearLayoutManager ?: return
-        val visibleItemCount = layoutManager.childCount
-        val totalItemCount = layoutManager.itemCount
-        val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
+        (recyclerView.layoutManager as? LinearLayoutManager)?.let { layoutManager ->
+            val visibleItemCount = layoutManager.childCount
+            val totalItemCount = layoutManager.itemCount
+            val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
 
-        if (visibleItemCount + firstVisibleItemPosition + THRESHOLD >= totalItemCount) {
-            onLoadMore()
+            if (visibleItemCount + firstVisibleItemPosition + THRESHOLD >= totalItemCount) {
+                onLoadMore()
+            }
         }
     }
 
