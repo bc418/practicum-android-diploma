@@ -20,4 +20,10 @@
         <item quantity="many">Найдено %d вакансий</item>
         <item quantity="other">Найдено %d вакансий</item>
     </plurals>
+
+    <string name="over_app_worked">Над приложением работали</string>
+    <string name="team_anna">Анна Архиповна Тестирование</string>
+    <string name="team_olga">Ольга Петровна Оценка</string>
+    <string name="team_veniamin">Вениамин Петрович Дизайн</string>
+    <string name="team_anton">Антон Андроидович</string>
 </resources>

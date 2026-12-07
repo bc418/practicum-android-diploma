@@ -36,4 +36,16 @@
     <dimen name="search_placeholder_text_width">268dp</dimen>
     <dimen name="search_placeholder_text_size">22sp</dimen>
     <dimen name="search_placeholder_line_height">26sp</dimen>
+
+    <dimen name="team_screen_padding_start">16dp</dimen>
+    <dimen name="team_screen_padding_end">8dp</dimen>
+    <dimen name="team_screen_padding_top">19dp</dimen>
+    <dimen name="team_screen_padding_bottom">19dp</dimen>
+    <dimen name="team_section_margin_top">24dp</dimen>
+    <dimen name="team_section_padding_horizontal">16dp</dimen>
+    <dimen name="team_section_padding_vertical">8dp</dimen>
+    <dimen name="team_member_margin_top">16dp</dimen>
+    <dimen name="team_title_text_size">22sp</dimen>
+    <dimen name="team_section_text_size">32sp</dimen>
+    <dimen name="team_member_text_size">16sp</dimen>
 </resources>
