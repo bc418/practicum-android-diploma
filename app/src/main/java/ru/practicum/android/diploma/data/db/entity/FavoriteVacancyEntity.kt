@@ -8,16 +8,16 @@ data class FavoriteVacancyEntity(
     @PrimaryKey
     val id: String,
     val name: String,
-    val description: String,
+    val description: String?,
     val salary: String?,
     val address: String?,
     val experience: String?,
     val schedule: String?,
     val employment: String?,
     val contacts: String?,
-    val employer: String,
-    val area: String,
+    val employer: String?,
+    val area: String?,
     val skills: String?,
-    val url: String,
-    val industry: String
+    val url: String?,
+    val industry: String?
 )
