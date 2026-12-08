@@ -10,7 +10,6 @@ import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.bumptech.glide.Glide
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.FragmentVacancyDetailsBinding
@@ -20,6 +19,7 @@ import ru.practicum.android.diploma.presentation.vacancy.VacancyDetailsState
 import ru.practicum.android.diploma.presentation.vacancy.VacancyDetailsViewModel
 import ru.practicum.android.diploma.util.HtmlUtils
 import ru.practicum.android.diploma.util.SalaryFormatter
+import ru.practicum.android.diploma.util.image.loadVacancyLogo
 
 class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
 
@@ -76,7 +76,11 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
 
         bindEmployer(details)
         bindTextSection(binding.vacancyExperience, binding.experienceContainer, details.experience.orEmpty())
-        bindTextSection(binding.vacancyWorkConditions, binding.workInfoContainer, buildConditions(details))
+
+        val conditions = buildConditions(details)
+        binding.vacancyWorkConditions.text = conditions
+        binding.vacancyWorkConditions.isVisible = conditions.isNotEmpty()
+        binding.workInfoContainer.isVisible = !details.experience.isNullOrEmpty() || conditions.isNotEmpty()
         bindTextSection(binding.vacancySkills, binding.skillsContainer, details.skills.joinToString("\n") { "• $it" })
         bindDescription(details)
         bindContacts(details)
@@ -97,14 +101,7 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
         binding.employerName.text = employer.name.orEmpty()
         binding.employerLocation.text = details.areaName.orEmpty()
         binding.employerContainer.isVisible = true
-
-        employer.logoUrl?.let { logoUrl ->
-            Glide.with(this)
-                .load(logoUrl)
-                .placeholder(R.drawable.logo_placeholder_32px)
-                .error(R.drawable.logo_placeholder_32px)
-                .into(binding.employerLogo)
-        }
+        binding.employerLogo.loadVacancyLogo(employer.logoUrl)
     }
 
     private fun bindDescription(details: VacancyDetails) {
@@ -118,7 +115,6 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
         binding.vacancyDescription.text = HtmlUtils.widenBulletGap(parsed, resources.displayMetrics.density)
         binding.descriptionContainer.isVisible = true
     }
-
 
     private fun buildConditions(details: VacancyDetails): String =
         listOfNotNull(details.schedule, details.employment).joinToString(", ")
@@ -136,7 +132,7 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
                 R.drawable.details_not_found to R.string.details_not_found
 
             VacancyDetailsState.ErrorType.OTHER ->
-                R.drawable.search_server_error to R.string.search_server_error
+                R.drawable.details_server_error to R.string.search_server_error
         }
 
         binding.placeholderImage.setImageResource(imageRes)
