@@ -8,6 +8,6 @@ import ru.practicum.android.diploma.presentation.vacancy.VacancyDetailsViewModel
 
 val presentationModule = module {
     viewModel { SearchViewModel(get()) }
-    viewModel { VacancyDetailsViewModel(get()) }
+    viewModel { VacancyDetailsViewModel(get(), get()) }
     viewModel { FavoritesVacancyViewModel(get()) }
 }

@@ -5,6 +5,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import ru.practicum.android.diploma.data.db.AppDatabase
+import ru.practicum.android.diploma.data.db.FAVORITES_MIGRATION_2_3
 import ru.practicum.android.diploma.data.db.dao.FavoriteVacancyDao
 import ru.practicum.android.diploma.data.mapper.FavoritesVacancyMapper
 import ru.practicum.android.diploma.data.mapper.VacancyDetailsMapper
@@ -28,6 +29,7 @@ val dataModule = module {
             AppDatabase::class.java,
             "database.db"
         )
+            .addMigrations(FAVORITES_MIGRATION_2_3)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
     }

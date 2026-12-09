@@ -33,5 +33,4 @@ class FavoritesVacancyRepositoryImpl(
     override suspend fun getFavoriteVacancy(id: String): VacancyDetails? {
         return dao.getVacancyById(id)?.let { mapper.mapToVacancyDetails(it) }
     }
-
 }
