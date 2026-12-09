@@ -5,6 +5,7 @@
     <string name="details_share">Поделиться</string>
     <string name="details_favorite_add">В избранное</string>
     <string name="details_favorite_remove">Удалить из избранного</string>
+    <string name="details_favorite_retry">Повторить проверку избранного</string>
     <string name="details_experience">Требуемый опыт</string>
     <string name="details_description">Описание вакансии</string>
     <string name="details_skills">Ключевые навыки</string>

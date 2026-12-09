@@ -70,7 +70,8 @@ class FavoritesVacancyMapper(
             area = details.areaName,
             skills = gson.toJson(details.skills),
             url = details.url,
-            industry = details.industryName
+            industry = details.industryName,
+            addedAt = System.currentTimeMillis()
         )
     }
 }
