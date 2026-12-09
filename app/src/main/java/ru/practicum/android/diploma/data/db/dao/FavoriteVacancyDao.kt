@@ -20,4 +20,7 @@ interface FavoriteVacancyDao {
 
     @Query("SELECT * FROM favorite_vacancies WHERE id = :id")
     suspend fun getVacancyById(id: String): FavoriteVacancyEntity?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorite_vacancies WHERE id = :id)")
+    suspend fun isFavorite(id: String): Boolean
 }
