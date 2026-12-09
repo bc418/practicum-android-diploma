@@ -26,4 +26,7 @@
     <string name="team_olga">Ольга Петровна Оценка</string>
     <string name="team_veniamin">Вениамин Петрович Дизайн</string>
     <string name="team_anton">Антон Андроидович</string>
+
+    <string name="favorites_empty">Список пуст</string>
+    <string name="favorites_error">Не удалось получить список вакансий</string>
 </resources>
