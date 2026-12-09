@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="favorites_screen_padding">16dp</dimen>
+    <dimen name="favorites_title_margin_top">43dp</dimen>
+    <dimen name="favorites_list_margin_top">24dp</dimen>
+    <dimen name="favorites_illustration_width">328dp</dimen>
+    <dimen name="favorites_illustration_height">223dp</dimen>
+    <dimen name="favorites_message_width">268dp</dimen>
+    <dimen name="favorites_message_margin_top">16dp</dimen>
+    <dimen name="favorites_retry_margin_top">8dp</dimen>
+</resources>

@@ -7,7 +7,6 @@ import android.text.style.LeadingMarginSpan
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
-import androidx.core.os.bundleOf
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -32,10 +31,12 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         viewModel.loadNextPage()
     }
     private val vacancyAdapter = VacancyAdapter { vacancy ->
-        findNavController().navigate(
-            R.id.action_searchFragment_to_vacancyDetailsFragment,
-            bundleOf("vacancyId" to vacancy.id)
-        )
+        val navController = findNavController()
+        if (navController.currentDestination?.id == R.id.searchFragment) {
+            hideKeyboard()
+            val arguments = Bundle().apply { putString("vacancyId", vacancy.id) }
+            navController.navigate(R.id.action_searchFragment_to_vacancyDetailsFragment, arguments)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -2,10 +2,10 @@ package ru.practicum.android.diploma.ui.favorites
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.RecyclerView
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.FragmentFavoritesBinding
@@ -20,18 +20,22 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
     private var _binding: FragmentFavoritesBinding? = null
     private val binding get() = requireNotNull(_binding)
     private val vacancyAdapter = VacancyAdapter { vacancy ->
-        findNavController().navigate(
-            R.id.action_favoritesFragment_to_vacancyDetailsFragment,
-            bundleOf("vacancyId" to vacancy.id)
-        )
+        val navController = findNavController()
+        if (navController.currentDestination?.id == R.id.favoritesFragment) {
+            val arguments = Bundle().apply { putString("vacancyId", vacancy.id) }
+            navController.navigate(R.id.action_favoritesFragment_to_vacancyDetailsFragment, arguments)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentFavoritesBinding.bind(view)
+        vacancyAdapter.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
         binding.rvVacancies.adapter = vacancyAdapter
+        binding.retryButton.setOnClickListener { viewModel.retry() }
         observeState()
     }
+
     private fun observeState() {
         viewModel.state.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -78,7 +82,8 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        binding.rvVacancies.adapter = null
         _binding = null
+        super.onDestroyView()
     }
 }
