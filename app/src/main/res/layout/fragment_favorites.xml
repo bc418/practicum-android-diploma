@@ -1,12 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:context=".ui.favorites.FavoritesFragment">
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvTitle"
+        style="@style/DetailsHeading"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_favorites" />
+        android:layout_marginStart="@dimen/favorites_screen_padding"
+        android:layout_marginTop="@dimen/favorites_title_margin_top"
+        android:text="@string/screen_favorites"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-</FrameLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvVacancies"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/favorites_list_margin_top"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/favorites_screen_padding"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        tools:listitem="@layout/item_vacancy" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/blue"
+        app:indicatorInset="0dp"
+        app:indicatorSize="@dimen/search_progress_size"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:trackThickness="@dimen/search_progress_thickness" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutNoVacancy"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/ivNoVacancy"
+            android:layout_width="@dimen/favorites_illustration_width"
+            android:layout_height="@dimen/favorites_illustration_height"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/favorites_empty"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.4" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvNoVacancy"
+            style="@style/DetailsHeading"
+            android:layout_width="@dimen/favorites_message_width"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/favorites_message_margin_top"
+            android:gravity="center"
+            android:text="@string/favorites_empty"
+            app:layout_constraintEnd_toEndOf="@id/ivNoVacancy"
+            app:layout_constraintStart_toStartOf="@id/ivNoVacancy"
+            app:layout_constraintTop_toBottomOf="@id/ivNoVacancy" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutLoadError"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+        <ImageView
+            android:id="@+id/ivLoadError"
+            android:layout_width="@dimen/favorites_illustration_width"
+            android:layout_height="@dimen/favorites_illustration_height"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/search_empty"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.4" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textLoadError"
+            style="@style/DetailsHeading"
+            android:layout_width="@dimen/favorites_message_width"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/favorites_message_margin_top"
+            android:gravity="center"
+            android:text="@string/favorites_error"
+            app:layout_constraintEnd_toEndOf="@id/ivLoadError"
+            app:layout_constraintStart_toStartOf="@id/ivLoadError"
+            app:layout_constraintTop_toBottomOf="@id/ivLoadError" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/retryButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/favorites_retry_margin_top"
+            android:fontFamily="@font/ys_text_medium"
+            android:text="@string/favorites_retry"
+            android:textAllCaps="false"
+            android:textColor="@color/blue"
+            android:textSize="@dimen/text_size_medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textLoadError" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

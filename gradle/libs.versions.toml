@@ -27,6 +27,7 @@ coroutines = "1.10.2"
 
 # Image loading
 glide = "4.14.2"
+androidsvg = "1.4"
 
 # Code generation
 ksp = "2.3.6"
@@ -70,6 +71,7 @@ coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-androi
 # UI
 material = { module = "com.google.android.material:material", version.ref = "material" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
 
 # Testing
 espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }

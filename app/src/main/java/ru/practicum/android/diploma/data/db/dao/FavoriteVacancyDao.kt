@@ -15,9 +15,12 @@ interface FavoriteVacancyDao {
     @Query("DELETE FROM favorite_vacancies WHERE id = :id")
     suspend fun deleteFavoriteVacancy(id: String)
 
-    @Query("SELECT * FROM favorite_vacancies ORDER BY id DESC")
+    @Query("SELECT * FROM favorite_vacancies ORDER BY addedAt DESC, rowid DESC")
     fun getAllFavoriteVacancy(): Flow<List<FavoriteVacancyEntity>>
 
     @Query("SELECT * FROM favorite_vacancies WHERE id = :id")
     suspend fun getVacancyById(id: String): FavoriteVacancyEntity?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorite_vacancies WHERE id = :id)")
+    suspend fun isFavorite(id: String): Boolean
 }

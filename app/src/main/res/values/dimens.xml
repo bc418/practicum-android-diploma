@@ -5,4 +5,47 @@
     <dimen name="diploma_bottom_nav_divider_height">1dp</dimen>
     <dimen name="diploma_bottom_nav_text_size">12sp</dimen>
     <dimen name="diploma_bottom_nav_text_line_height">16sp</dimen>
+
+    <dimen name="vacancy_logo_size">48dp</dimen>
+    <dimen name="item_vacancy_padding_vertical">8dp</dimen>
+    <dimen name="item_vacancy_padding_horizontal">16dp</dimen>
+    <dimen name="text_size_large">22sp</dimen>
+    <dimen name="text_size_medium">16sp</dimen>
+    <dimen name="item_vacancy_margin_medium">12dp</dimen>
+
+    <dimen name="search_screen_padding">16dp</dimen>
+    <dimen name="search_toolbar_height">64dp</dimen>
+    <dimen name="search_field_height">56dp</dimen>
+    <dimen name="search_field_margin_top">8dp</dimen>
+    <dimen name="search_field_radius">12dp</dimen>
+    <dimen name="search_icon_size">24dp</dimen>
+    <dimen name="search_action_size">56dp</dimen>
+    <dimen name="search_filter_action_size">64dp</dimen>
+    <dimen name="search_cursor_width">2dp</dimen>
+    <dimen name="search_cursor_height">22dp</dimen>
+    <dimen name="search_input_line_height">19sp</dimen>
+    <dimen name="search_badge_margin_top">11dp</dimen>
+    <dimen name="search_badge_height">27dp</dimen>
+    <dimen name="search_badge_radius">16dp</dimen>
+    <dimen name="search_badge_padding">12dp</dimen>
+    <dimen name="search_list_padding_top">46dp</dimen>
+    <dimen name="search_progress_size">36dp</dimen>
+    <dimen name="search_progress_thickness">4dp</dimen>
+    <dimen name="search_illustration_height">223dp</dimen>
+    <dimen name="search_placeholder_text_margin">16dp</dimen>
+    <dimen name="search_placeholder_text_width">268dp</dimen>
+    <dimen name="search_placeholder_text_size">22sp</dimen>
+    <dimen name="search_placeholder_line_height">26sp</dimen>
+
+    <dimen name="team_screen_padding_start">16dp</dimen>
+    <dimen name="team_screen_padding_end">8dp</dimen>
+    <dimen name="team_screen_padding_top">19dp</dimen>
+    <dimen name="team_screen_padding_bottom">19dp</dimen>
+    <dimen name="team_section_margin_top">24dp</dimen>
+    <dimen name="team_section_padding_horizontal">16dp</dimen>
+    <dimen name="team_section_padding_vertical">8dp</dimen>
+    <dimen name="team_member_margin_top">16dp</dimen>
+    <dimen name="team_title_text_size">22sp</dimen>
+    <dimen name="team_section_text_size">32sp</dimen>
+    <dimen name="team_member_text_size">16sp</dimen>
 </resources>

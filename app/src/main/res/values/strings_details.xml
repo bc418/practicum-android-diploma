@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_title">Вакансия</string>
+    <string name="details_back">Назад</string>
+    <string name="details_share">Поделиться</string>
+    <string name="details_favorite_add">В избранное</string>
+    <string name="details_favorite_remove">Удалить из избранного</string>
+    <string name="details_favorite_retry">Повторить проверку избранного</string>
+    <string name="details_experience">Требуемый опыт</string>
+    <string name="details_description">Описание вакансии</string>
+    <string name="details_skills">Ключевые навыки</string>
+    <string name="details_contacts">Контакты</string>
+    <string name="details_not_found">Вакансия не найдена или удалена</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DetailsBody">
+        <item name="android:fontFamily">@font/ys_text_regular</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/details_body_size</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineHeight">@dimen/details_body_line</item>
+        <item name="lineHeight">@dimen/details_body_line</item>
+    </style>
+    <style name="DetailsBodyMedium" parent="DetailsBody">
+        <item name="android:fontFamily">@font/ys_text_medium</item>
+    </style>
+    <style name="DetailsHeading" parent="DetailsBodyMedium">
+        <item name="android:textSize">@dimen/details_medium_size</item>
+        <item name="android:lineHeight">@dimen/details_medium_line</item>
+        <item name="lineHeight">@dimen/details_medium_line</item>
+    </style>
+    <style name="DetailsTitle" parent="DetailsHeading">
+        <item name="android:fontFamily">@font/ys_text_bold</item>
+        <item name="android:textSize">@dimen/details_title_size</item>
+        <item name="android:lineHeight">@dimen/details_title_line</item>
+        <item name="lineHeight">@dimen/details_title_line</item>
+    </style>
+    <style name="DetailsEmployerName" parent="DetailsHeading">
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="DetailsEmployerCity" parent="DetailsBody">
+        <item name="android:textColor">@color/black</item>
+    </style>
+    <style name="DetailsContactLink" parent="DetailsBody">
+        <item name="android:textColor">@color/blue</item>
+    </style>
+</resources>
