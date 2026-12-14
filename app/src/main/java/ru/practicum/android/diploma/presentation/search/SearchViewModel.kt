@@ -11,6 +11,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import ru.practicum.android.diploma.domain.api.FilterInteractor
 import ru.practicum.android.diploma.domain.api.SearchInteractor
+import ru.practicum.android.diploma.domain.models.FilterParameters
 import ru.practicum.android.diploma.domain.models.SearchResult
 import ru.practicum.android.diploma.domain.models.VacancySearchResult
 import ru.practicum.android.diploma.util.SEARCH_DEBOUNCE_DELAY
@@ -25,6 +26,7 @@ class SearchViewModel(
     val state: LiveData<SearchState> = _state
     private val _hasActiveFilters = MutableLiveData(filterInteractor.hasActiveFilters())
     val hasActiveFilters: LiveData<Boolean> = _hasActiveFilters
+    private var sessionFilterParameters: FilterParameters = FilterParameters()
 
     var searchQuery = ""
         private set
@@ -37,6 +39,7 @@ class SearchViewModel(
         }
         searchJob?.cancel()
         searchQuery = query
+        sessionFilterParameters = filterInteractor.getFilterParameters()
         _state.value = SearchState.Pending
         searchJob = viewModelScope.launch {
             delay(SEARCH_DEBOUNCE_DELAY)
@@ -47,12 +50,11 @@ class SearchViewModel(
     }
 
     private suspend fun requestPage(query: String, page: Int): SearchResult {
-        val filterParameters = filterInteractor.getFilterParameters()
         val result = interactor.searchVacancies(
             text = query,
             page = page,
-            salary = filterParameters.salary,
-            onlyWithSalary = filterParameters.onlyWithSalary
+            salary = sessionFilterParameters.salary,
+            onlyWithSalary = sessionFilterParameters.onlyWithSalary
         )
         coroutineContext.ensureActive()
         return result
@@ -137,11 +139,13 @@ class SearchViewModel(
         searchJob?.cancel()
         searchJob = null
         searchQuery = ""
+        sessionFilterParameters = FilterParameters()
         _state.value = SearchState.Idle
     }
 
     fun applyFilters() {
         if (searchQuery.isBlank()) return
+        sessionFilterParameters = filterInteractor.getFilterParameters()
         searchJob?.cancel()
         _state.value = SearchState.Pending
         searchJob = viewModelScope.launch {
