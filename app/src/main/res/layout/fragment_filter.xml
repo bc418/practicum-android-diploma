@@ -1,12 +1,284 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    tools:context=".ui.filter.FilterFragment">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/screen_filter" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/details_toolbar_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="@dimen/filter_screen_padding">
 
-</FrameLayout>
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="@dimen/details_back_width"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/details_back"
+            android:src="@drawable/ic_details_back" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/DetailsHeading"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:text="@string/filter_title" />
+
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/filter_options_margin_top"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/filter_option_height"
+                    android:clickable="false"
+                    android:enabled="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/filter_screen_padding"
+                    android:paddingEnd="@dimen/filter_screen_padding">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/DetailsBody"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:enabled="false"
+                        android:gravity="center_vertical"
+                        android:text="@string/filter_workplace"
+                        android:textColor="@color/gray" />
+
+                    <ImageView
+                        android:layout_width="@dimen/search_icon_size"
+                        android:layout_height="@dimen/search_icon_size"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_filter_arrow_forward" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/filter_option_height"
+                    android:clickable="false"
+                    android:enabled="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/filter_screen_padding"
+                    android:paddingEnd="@dimen/filter_screen_padding">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/DetailsBody"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:enabled="false"
+                        android:gravity="center_vertical"
+                        android:text="@string/filter_industry"
+                        android:textColor="@color/gray" />
+
+                    <ImageView
+                        android:layout_width="@dimen/search_icon_size"
+                        android:layout_height="@dimen/search_icon_size"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_filter_arrow_forward" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/salaryContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/filter_salary_height"
+                android:layout_marginStart="@dimen/filter_screen_padding"
+                android:layout_marginTop="@dimen/filter_content_margin_top"
+                android:layout_marginEnd="@dimen/filter_screen_padding"
+                android:background="@drawable/bg_search_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/filter_screen_padding"
+                    android:paddingTop="@dimen/filter_salary_padding_vertical"
+                    android:paddingEnd="@dimen/filter_screen_padding"
+                    android:paddingBottom="@dimen/filter_salary_padding_vertical">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/salaryLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ys_text_regular"
+                        android:includeFontPadding="false"
+                        android:gravity="center_vertical"
+                        android:labelFor="@id/salaryInput"
+                        android:lineHeight="@dimen/filter_salary_label_line_height"
+                        android:minHeight="@dimen/filter_salary_label_line_height"
+                        android:text="@string/filter_salary_label"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/filter_salary_label_size"
+                        app:lineHeight="@dimen/filter_salary_label_line_height" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/salaryInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/ys_text_regular"
+                        android:gravity="center_vertical"
+                        android:hint="@string/filter_salary_hint"
+                        android:imeOptions="actionDone"
+                        android:includeFontPadding="false"
+                        android:inputType="number"
+                        android:lineHeight="@dimen/search_input_line_height"
+                        android:minHeight="@dimen/search_input_line_height"
+                        android:maxLines="1"
+                        android:padding="0dp"
+                        android:saveEnabled="false"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/white"
+                        android:textCursorDrawable="@drawable/search_cursor"
+                        android:textSize="@dimen/text_size_medium"
+                        android:theme="@style/SearchInputTheme"
+                        app:lineHeight="@dimen/search_input_line_height" />
+
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/salaryClearButton"
+                    android:layout_width="@dimen/search_action_size"
+                    android:layout_height="@dimen/filter_salary_height"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/filter_salary_clear"
+                    android:src="@drawable/ic_search_clear_24px"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/onlyWithSalaryRow"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/filter_checkbox_height"
+                android:layout_marginTop="@dimen/filter_checkbox_margin_top"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/filter_screen_padding"
+                android:paddingEnd="@dimen/filter_checkbox_row_padding_end">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/ys_text_regular"
+                    android:gravity="center_vertical|start"
+                    android:importantForAccessibility="no"
+                    android:includeFontPadding="false"
+                    android:text="@string/filter_only_with_salary"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_size_medium" />
+
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/onlyWithSalary"
+                    android:layout_width="@dimen/filter_checkbox_touch_size"
+                    android:layout_height="@dimen/filter_checkbox_touch_size"
+                    android:background="@drawable/filter_checkbox_ripple"
+                    android:button="@null"
+                    android:contentDescription="@string/filter_only_with_salary"
+                    android:drawableEnd="@drawable/filter_checkbox_selector"
+                    android:drawablePadding="0dp"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/filter_checkbox_touch_padding"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="@dimen/filter_checkbox_touch_padding"
+                    android:paddingBottom="0dp"
+                    android:saveEnabled="false"
+                    app:buttonCompat="@null" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/filterActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/filter_actions_padding"
+                android:layout_marginTop="@dimen/filter_actions_margin_top"
+                android:layout_marginEnd="@dimen/filter_actions_padding"
+                android:layout_marginBottom="@dimen/filter_actions_margin_bottom"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/applyButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/filter_apply_height"
+                    android:fontFamily="@font/ys_text_medium"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:text="@string/filter_apply"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_size_medium"
+                    app:backgroundTint="@color/blue"
+                    app:cornerRadius="@dimen/search_field_radius" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/resetButton"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/filter_reset_height"
+                    android:layout_marginTop="@dimen/filter_reset_margin_top"
+                    android:fontFamily="@font/ys_text_medium"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:text="@string/filter_reset"
+                    android:textAllCaps="false"
+                    android:textColor="@color/red"
+                    android:textSize="@dimen/text_size_medium" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
