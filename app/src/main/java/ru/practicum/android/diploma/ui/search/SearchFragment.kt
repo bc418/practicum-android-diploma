@@ -22,6 +22,7 @@ import ru.practicum.android.diploma.presentation.search.SearchViewModel
 import ru.practicum.android.diploma.ui.filter.FilterFragment
 import ru.practicum.android.diploma.ui.vacancy.PaginationScrollListener
 import ru.practicum.android.diploma.ui.vacancy.VacancyAdapter
+import ru.practicum.android.diploma.ui.vacancy.VacancyDetailsFragment
 
 class SearchFragment : Fragment(R.layout.fragment_search) {
 
@@ -35,7 +36,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         val navController = findNavController()
         if (navController.currentDestination?.id == R.id.searchFragment) {
             hideKeyboard()
-            val arguments = Bundle().apply { putString("vacancyId", vacancy.id) }
+            val arguments = Bundle().apply { putString(VacancyDetailsFragment.VACANCY_ID_ARG, vacancy.id) }
             navController.navigate(R.id.action_searchFragment_to_vacancyDetailsFragment, arguments)
         }
     }
@@ -164,6 +165,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         vacancyAdapter.setData(state.vacancies)
         if (state.isNextPageLoading) {
             vacancyAdapter.showLoadingFooter()
+        } else {
+            vacancyAdapter.hideLoadingFooter()
         }
 
         paginationScrollListener.setLoading(state.isNextPageLoading)
