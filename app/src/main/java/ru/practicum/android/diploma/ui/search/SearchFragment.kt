@@ -19,6 +19,7 @@ import ru.practicum.android.diploma.R
 import ru.practicum.android.diploma.databinding.FragmentSearchBinding
 import ru.practicum.android.diploma.presentation.search.SearchState
 import ru.practicum.android.diploma.presentation.search.SearchViewModel
+import ru.practicum.android.diploma.ui.filter.FilterFragment
 import ru.practicum.android.diploma.ui.vacancy.PaginationScrollListener
 import ru.practicum.android.diploma.ui.vacancy.VacancyAdapter
 
@@ -44,11 +45,38 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         _binding = FragmentSearchBinding.bind(view)
         setupRecyclerView()
         setupSearchInput()
+        setupFiltersButton()
+        observeFiltersApplied()
+        viewModel.state.observe(viewLifecycleOwner, ::render)
+        viewModel.hasActiveFilters.observe(viewLifecycleOwner, ::updateFilterIcon)
+    }
+
+    private fun observeFiltersApplied() {
+        findNavController().currentBackStackEntry?.savedStateHandle?.getLiveData<Boolean>(
+            FilterFragment.FILTERS_APPLIED
+        )?.observe(viewLifecycleOwner) { applied ->
+            if (applied == true) {
+                viewModel.applyFilters()
+                findNavController().currentBackStackEntry?.savedStateHandle?.remove<Boolean>(
+                    FilterFragment.FILTERS_APPLIED
+                )
+            }
+        }
+    }
+
+    private fun setupFiltersButton() {
         binding.filterButton.setOnClickListener {
             hideKeyboard()
             findNavController().navigate(R.id.action_searchFragment_to_filterFragment)
         }
-        viewModel.state.observe(viewLifecycleOwner, ::render)
+    }
+
+    private fun updateFilterIcon(hasActiveFilters: Boolean) {
+        if (hasActiveFilters) {
+            binding.filterButton.setImageResource(R.drawable.ic_search_filter_on_24px)
+        } else {
+            binding.filterButton.setImageResource(R.drawable.ic_search_filter_24px)
+        }
     }
 
     private fun setupRecyclerView() {
@@ -172,6 +200,11 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         binding.placeholderImage.setImageResource(image)
         binding.placeholderMessage.isVisible = message != null
         if (message != null) binding.placeholderMessage.setText(message)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshFilterState()
     }
 
     override fun onDestroyView() {
