@@ -162,12 +162,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     }
 
     private fun showResults(state: SearchState.Success) {
-        vacancyAdapter.setData(state.vacancies)
-        if (state.isNextPageLoading) {
-            vacancyAdapter.showLoadingFooter()
-        } else {
-            vacancyAdapter.hideLoadingFooter()
-        }
+        vacancyAdapter.setData(state.vacancies, state.isNextPageLoading)
 
         paginationScrollListener.setLoading(state.isNextPageLoading)
         paginationScrollListener.setLastPage(!state.hasNextPage)

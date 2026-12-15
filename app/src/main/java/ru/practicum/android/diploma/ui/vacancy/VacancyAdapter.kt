@@ -12,27 +12,18 @@ class VacancyAdapter(
     private val onItemClick: (Vacancy) -> Unit
 ) : ListAdapter<VacancyListItem, RecyclerView.ViewHolder>(VacancyDiffCallback()) {
 
-    fun setData(items: List<Vacancy>) {
-        submitList(items.map { VacancyListItem.VacancyItem(it) })
+    fun setData(items: List<Vacancy>, showLoadingFooter: Boolean = false) {
+        val listItems = items.mapTo(mutableListOf<VacancyListItem>()) {
+            VacancyListItem.VacancyItem(it)
+        }
+        if (showLoadingFooter) {
+            listItems.add(VacancyListItem.LoadingFooter)
+        }
+        submitList(listItems)
     }
 
-    fun showLoadingFooter() {
-        val currentList = currentList.toMutableList()
-        if (currentList.lastOrNull() !is VacancyListItem.LoadingFooter) {
-            currentList.add(VacancyListItem.LoadingFooter)
-            submitList(currentList)
-        }
-    }
-
-    fun hideLoadingFooter() {
-        val currentList = currentList.toMutableList()
-        if (currentList.lastOrNull() is VacancyListItem.LoadingFooter) {
-            currentList.removeAt(currentList.size - 1)
-            submitList(currentList)
-        }
-    }
     fun clear() {
-       submitList(emptyList())
+        submitList(emptyList())
     }
 
     override fun getItemViewType(position: Int): Int {
