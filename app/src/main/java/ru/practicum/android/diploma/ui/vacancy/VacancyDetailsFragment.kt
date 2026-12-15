@@ -26,7 +26,7 @@ import ru.practicum.android.diploma.util.image.loadVacancyLogo
 class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
 
     private val vacancyId: String by lazy {
-        requireArguments().getString("vacancyId") ?: ""
+        requireArguments().getString(VACANCY_ID_ARG) ?: ""
     }
 
     private val viewModel: VacancyDetailsViewModel by viewModel()
@@ -106,7 +106,7 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
 
         binding.vacancyName.text = details.name.orEmpty()
 
-        val salaryText = SalaryFormatter.format(details.salary)
+        val salaryText = SalaryFormatter.format(requireContext(), details.salary)
         binding.vacancySalary.text = salaryText
         binding.vacancySalary.isVisible = salaryText.isNotEmpty()
 
@@ -252,6 +252,7 @@ class VacancyDetailsFragment : Fragment(R.layout.fragment_vacancy_details) {
     }
 
     companion object {
+        const val VACANCY_ID_ARG = "vacancyId"
         private val HEADING_REGEX = Regex("^\\s*<h[12]>.*?</h[12]>", RegexOption.IGNORE_CASE)
     }
 }

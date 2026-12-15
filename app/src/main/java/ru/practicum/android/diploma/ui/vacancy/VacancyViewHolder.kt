@@ -13,7 +13,7 @@ class VacancyViewHolder(
     fun bind(vacancy: Vacancy, onItemClick: (Vacancy) -> Unit) {
         binding.tvVacancyName.text = buildNameWithCity(vacancy.name, vacancy.city)
         binding.tvVacancyCompany.text = vacancy.company.orEmpty()
-        binding.tvVacancySalary.text = SalaryFormatter.format(vacancy.salary)
+        binding.tvVacancySalary.text = SalaryFormatter.format(itemView.context, vacancy.salary)
         binding.ivLogo.loadVacancyLogo(vacancy.logoUrl)
         binding.root.setOnClickListener { onItemClick(vacancy) }
     }

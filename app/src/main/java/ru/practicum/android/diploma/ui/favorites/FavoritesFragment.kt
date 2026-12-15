@@ -13,6 +13,7 @@ import ru.practicum.android.diploma.domain.models.Vacancy
 import ru.practicum.android.diploma.presentation.favorites.FavoritesVacancyState
 import ru.practicum.android.diploma.presentation.favorites.FavoritesVacancyViewModel
 import ru.practicum.android.diploma.ui.vacancy.VacancyAdapter
+import ru.practicum.android.diploma.ui.vacancy.VacancyDetailsFragment
 
 class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
 
@@ -22,7 +23,7 @@ class FavoritesFragment : Fragment(R.layout.fragment_favorites) {
     private val vacancyAdapter = VacancyAdapter { vacancy ->
         val navController = findNavController()
         if (navController.currentDestination?.id == R.id.favoritesFragment) {
-            val arguments = Bundle().apply { putString("vacancyId", vacancy.id) }
+            val arguments = Bundle().apply { putString(VacancyDetailsFragment.VACANCY_ID_ARG, vacancy.id) }
             navController.navigate(R.id.action_favoritesFragment_to_vacancyDetailsFragment, arguments)
         }
     }
