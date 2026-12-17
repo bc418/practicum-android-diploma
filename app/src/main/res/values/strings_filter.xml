@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_title">Настройки фильтрации</string>
+    <string name="filter_workplace">Место работы</string>
+    <string name="filter_industry">Отрасль</string>
+    <string name="filter_salary_label">Ожидаемая зарплата</string>
+    <string name="filter_salary_hint">Введите сумму</string>
+    <string name="filter_salary_clear">Очистить зарплату</string>
+    <string name="filter_only_with_salary">Не показывать без зарплаты</string>
+    <string name="filter_apply">Применить</string>
+    <string name="filter_reset">Сбросить</string>
+</resources>

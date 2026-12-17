@@ -16,9 +16,12 @@ import ru.practicum.android.diploma.data.network.RetrofitFactory
 import ru.practicum.android.diploma.data.network.RetrofitNetworkClient
 import ru.practicum.android.diploma.data.network.VacancyApi
 import ru.practicum.android.diploma.data.repository.FavoritesVacancyRepositoryImpl
+import ru.practicum.android.diploma.data.repository.FilterRepositoryImpl
 import ru.practicum.android.diploma.data.repository.VacancyDetailsRepositoryImpl
 import ru.practicum.android.diploma.data.repository.VacancyRepositoryImpl
+import ru.practicum.android.diploma.data.storage.FilterStorage
 import ru.practicum.android.diploma.domain.api.FavoritesRepository
+import ru.practicum.android.diploma.domain.api.FilterRepository
 import ru.practicum.android.diploma.domain.api.VacancyDetailsRepository
 import ru.practicum.android.diploma.domain.api.VacancyRepository
 
@@ -51,4 +54,7 @@ val dataModule = module {
 
     single { FavoritesVacancyMapper() }
     single<FavoritesRepository> { FavoritesVacancyRepositoryImpl(get(), get()) }
+
+    single { FilterStorage(androidContext()) }
+    single<FilterRepository> { FilterRepositoryImpl(get()) }
 }

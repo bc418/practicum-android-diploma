@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="filter_screen_padding">16dp</dimen>
+    <dimen name="filter_options_margin_top">16dp</dimen>
+    <dimen name="filter_option_height">60dp</dimen>
+    <dimen name="filter_content_margin_top">24dp</dimen>
+    <dimen name="filter_salary_height">51dp</dimen>
+    <dimen name="filter_salary_padding_vertical">8dp</dimen>
+    <dimen name="filter_salary_label_line_height">16sp</dimen>
+    <dimen name="filter_salary_label_size">12sp</dimen>
+    <dimen name="filter_checkbox_height">60dp</dimen>
+    <dimen name="filter_checkbox_margin_top">24dp</dimen>
+    <dimen name="filter_apply_height">59dp</dimen>
+    <dimen name="filter_reset_height">59dp</dimen>
+    <dimen name="filter_reset_margin_top">8dp</dimen>
+    <dimen name="filter_actions_margin_bottom">24dp</dimen>
+    <dimen name="filter_actions_padding">17dp</dimen>
+    <dimen name="filter_actions_margin_top">219dp</dimen>
+    <dimen name="filter_checkbox_touch_size">48dp</dimen>
+    <dimen name="filter_checkbox_touch_padding">12dp</dimen>
+    <dimen name="filter_checkbox_row_padding_end">4dp</dimen>
+    <dimen name="filter_checkbox_ripple_radius">24dp</dimen>
+</resources>

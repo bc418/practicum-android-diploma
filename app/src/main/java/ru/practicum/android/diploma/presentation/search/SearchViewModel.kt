@@ -9,18 +9,24 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import ru.practicum.android.diploma.domain.api.FilterInteractor
 import ru.practicum.android.diploma.domain.api.SearchInteractor
+import ru.practicum.android.diploma.domain.models.FilterParameters
 import ru.practicum.android.diploma.domain.models.SearchResult
 import ru.practicum.android.diploma.domain.models.VacancySearchResult
 import ru.practicum.android.diploma.util.SEARCH_DEBOUNCE_DELAY
 import kotlin.coroutines.coroutineContext
 
 class SearchViewModel(
-    private val interactor: SearchInteractor
+    private val interactor: SearchInteractor,
+    private val filterInteractor: FilterInteractor
 ) : ViewModel() {
 
     private val _state = MutableLiveData<SearchState>(SearchState.Idle)
     val state: LiveData<SearchState> = _state
+    private val _hasActiveFilters = MutableLiveData(filterInteractor.hasActiveFilters())
+    val hasActiveFilters: LiveData<Boolean> = _hasActiveFilters
+    private var sessionFilterParameters: FilterParameters = FilterParameters()
 
     var searchQuery = ""
         private set
@@ -33,11 +39,13 @@ class SearchViewModel(
         }
         searchJob?.cancel()
         searchQuery = query
+        sessionFilterParameters = filterInteractor.getFilterParameters()
         _state.value = SearchState.Pending
         searchJob = viewModelScope.launch {
             delay(SEARCH_DEBOUNCE_DELAY)
             _state.value = SearchState.Loading
             _state.value = handleFirstPage(requestPage(query, page = 1))
+            refreshFilterState()
         }
     }
 
@@ -45,11 +53,15 @@ class SearchViewModel(
         val result = interactor.searchVacancies(
             text = query,
             page = page,
-            salary = null,
-            onlyWithSalary = null
+            salary = sessionFilterParameters.salary,
+            onlyWithSalary = sessionFilterParameters.onlyWithSalary
         )
         coroutineContext.ensureActive()
         return result
+    }
+
+    fun refreshFilterState() {
+        _hasActiveFilters.value = filterInteractor.hasActiveFilters()
     }
 
     private fun handleFirstPage(result: SearchResult): SearchState = when (result) {
@@ -127,7 +139,20 @@ class SearchViewModel(
         searchJob?.cancel()
         searchJob = null
         searchQuery = ""
+        sessionFilterParameters = FilterParameters()
         _state.value = SearchState.Idle
+    }
+
+    fun applyFilters() {
+        if (searchQuery.isBlank()) return
+        sessionFilterParameters = filterInteractor.getFilterParameters()
+        searchJob?.cancel()
+        _state.value = SearchState.Pending
+        searchJob = viewModelScope.launch {
+            _state.value = SearchState.Loading
+            _state.value = handleFirstPage(requestPage(searchQuery, page = 1))
+            refreshFilterState()
+        }
     }
 
     override fun onCleared() {
